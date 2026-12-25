@@ -16,6 +16,7 @@
         <module>java-dist-parent</module>
         <module>java-dist-dependencies</module>
         <module>java-dist-api</module>
+        <module>java-dist-data</module>
     </modules>
 
     <properties>
