@@ -18,6 +18,7 @@
         <module>java-dist-api</module>
         <module>java-dist-data</module>
         <module>java-dist-core</module>
+        <module>java-dist-web</module>
     </modules>
 
     <properties>
