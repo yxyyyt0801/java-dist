@@ -12,9 +12,10 @@ import lombok.Getter;
 public enum StatusCode {
     SUCCESS(0, "success"),
     FAIL(-1, "fail"),
-    CLIENT_VIOLATION_EXCEPTION(-2, "client violation exception"),
-    SERVER_VIOLATION_EXCEPTION(-3, "server violation exception"),
-    CONTINUE(1, "{status-code.continue}"),
+    VIOLATION_EXCEPTION(-2, "violation exception"),
+    USER_NOT_FOUND(-3, "user not found"),
+    USER_EXIST(-4, "user exist"),
+
     ;
 
     @Getter

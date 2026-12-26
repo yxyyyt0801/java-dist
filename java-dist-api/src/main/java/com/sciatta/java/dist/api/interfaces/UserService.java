@@ -7,9 +7,11 @@ import com.sciatta.java.dist.api.model.User;
 import jakarta.validation.Valid;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Created by Rain on 2026/12/11<br>
@@ -17,9 +19,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * UserService
  */
 @RequestMapping("/api/user")
-@FeignClient(value = "${user-registration-service.name}")
+@FeignClient(value = "${user-service.name}")
 @DubboService
-public interface UserRegistrationService {
+public interface UserService {
 
     @PostMapping("/register/v1")
     @Deprecated
@@ -27,4 +29,8 @@ public interface UserRegistrationService {
 
     @PostMapping("/register/v2")
     Boolean registerUser(@RequestBody @Valid User user) throws ApiException;
+
+    @GetMapping("/get")
+    User getUser(@RequestParam("id") Long id) throws ApiException;
+
 }
